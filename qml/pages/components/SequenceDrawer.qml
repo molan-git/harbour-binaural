@@ -16,36 +16,36 @@ ActionDrawer {
     onNoticeChanged: noticeTimer.restart()
 
     Column {
+        id: contentColumn
+
         width: parent.width
         spacing: Theme.paddingSmall
 
         Repeater {
             model: sequenceDrawer.sequencePresets
 
-            delegate: TextSwitch {
-                id: sequenceSwitch
+            // ListItem provides the press-and-hold gesture and
+            // expands itself when the context menu opens (the
+            // menu docks below the row, into the flickable of
+            // ActionDrawer). Never set "height" on it — use
+            // contentHeight, otherwise the menu overlays the row
+            // instead of pushing the content up.
+            delegate: ListItem {
+                id: sequenceItem
 
-                width: parent.width - 2 * Theme.horizontalPageMargin
-
-                text: modelData
-                checked: sequenceDrawer.activeSequence === modelData
-
-                onClicked: {
-                    if (sequenceDrawer.activeSequence === modelData)
-                        sequenceDrawer.sequenceDeselected()
-                    else
-                        sequenceDrawer.sequenceSelected(modelData)
-                }
+                contentHeight: Theme.itemSizeSmall
 
                 // Imported sequences can be removed with a long
                 // press; built-in presets have no context menu.
-                Loader {
-                    id: removeMenuLoader
+                menu: sequenceDrawer.audioEngine !== null
+                      && sequenceDrawer.audioEngine.isImportedSequence(
+                             modelData)
+                      ? removeMenu : null
 
-                    active: sequenceDrawer.audioEngine !== null
-                            && sequenceDrawer.audioEngine.isImportedSequence(modelData)
+                Component {
+                    id: removeMenu
 
-                    sourceComponent: ContextMenu {
+                    ContextMenu {
                         MenuItem {
                             text: qsTr("Remove")
 
@@ -63,21 +63,44 @@ ActionDrawer {
                     }
                 }
 
-                onPressAndHold: {
-                    if (removeMenuLoader.active
-                            && removeMenuLoader.item !== null)
-                        removeMenuLoader.item.open(sequenceSwitch)
+                function toggle() {
+                    if (sequenceDrawer.activeSequence === modelData)
+                        sequenceDrawer.sequenceDeselected()
+                    else
+                        sequenceDrawer.sequenceSelected(modelData)
                 }
 
-                // Re-assert the checked state after external
-                // changes (a click destroys the checked binding
-                // through Silica's built-in auto-toggle).
-                Connections {
-                    target: sequenceDrawer
+                onClicked: sequenceItem.toggle()
 
-                    onActiveSequenceChanged:
-                        sequenceSwitch.checked =
-                            sequenceDrawer.activeSequence === modelData
+                Switch {
+                    id: indicator
+
+                    anchors.left: parent.left
+                    anchors.leftMargin: Theme.horizontalPageMargin
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    // The row state lives in activeSequence; the
+                    // switch must not flip itself.
+                    automaticCheck: false
+                    checked: sequenceDrawer.activeSequence
+                             === modelData
+
+                    onClicked: sequenceItem.toggle()
+                }
+
+                Label {
+                    anchors.left: indicator.right
+                    anchors.leftMargin: Theme.paddingMedium
+                    anchors.right: parent.right
+                    anchors.rightMargin: Theme.horizontalPageMargin
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    text: modelData
+                    font.pixelSize: Theme.fontSizeMedium
+                    truncationMode: TruncationMode.Fade
+                    color: sequenceItem.highlighted
+                           ? Theme.highlightColor
+                           : Theme.primaryColor
                 }
             }
         }

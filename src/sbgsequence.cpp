@@ -1372,48 +1372,6 @@ QVector<SbgPreset> Sbg::builtinPresets()
         "00:20:30 off\n");
     presets.append(awakenedMind);
 
-    SbgPreset ultimateAspirin;
-    ultimateAspirin.title = QStringLiteral("Ultimate Aspirin");
-    ultimateAspirin.source = QStringLiteral(
-        "# Ultimate Aspirin - posted by Crawford Hart to the\n"
-        "# sbagen-users mailing list, 19 May 2006.\n"
-        "# Three frequencies said to promote endorphin release;\n"
-        "# 2.5 and 4 Hz pair in turn with 38 Hz, all three play\n"
-        "# in the middle of the cycle. Carriers sound in octaves.\n"
-        "-SE\n"
-        "ts1: pink/80 100+2.5/3 200+4/0 400+38/3\n"
-        "ts2: pink/80 100+2.5/0 200+4/3 400+38/3\n"
-        "ts3: pink/80 100+2.5/3 200+4/3 400+38/3\n"
-        "off: -\n"
-        "00:00:00 off ->\n"
-        "00:00:15 ts1\n"
-        "00:03:30 ts1 ->\n"
-        "00:04:00 ts2\n"
-        "00:06:00 ts2 ->\n"
-        "00:06:30 ts3\n"
-        "00:08:00 ts3 ->\n"
-        "00:08:30 ts2\n"
-        "00:10:30 ts2 ->\n"
-        "00:11:00 ts1\n"
-        "00:12:00 ts1 ->\n"
-        "00:12:30 off\n");
-    presets.append(ultimateAspirin);
-
-    SbgPreset instantEinstein;
-    instantEinstein.title = QStringLiteral("Instant Einstein");
-    instantEinstein.source = QStringLiteral(
-        "# Instant Einstein - posted by Crawford Hart to the\n"
-        "# sbagen-users mailing list, 19 May 2006.\n"
-        "# 15 minutes at 40 Hz in a two-voice harmonic box.\n"
-        "-SE\n"
-        "ts: pink/80 360-40/6 440+40/6\n"
-        "off: -\n"
-        "00:00:00 off ->\n"
-        "00:00:15 ts\n"
-        "00:15:00 ts ->\n"
-        "00:15:30 off\n");
-    presets.append(instantEinstein);
-
     SbgPreset inspiration;
     inspiration.title = QStringLiteral("Inspiration");
     inspiration.source = QStringLiteral(
@@ -1438,58 +1396,6 @@ QVector<SbgPreset> Sbg::builtinPresets()
         "00:33:00 ts1 ->\n"
         "00:33:30 off\n");
     presets.append(inspiration);
-
-    SbgPreset sonicCaffeine;
-    sonicCaffeine.title = QStringLiteral("Sonic Caffeine");
-    sonicCaffeine.source = QStringLiteral(
-        "# Sonic Caffeine - posted by Crawford Hart to the\n"
-        "# sbagen-users mailing list, 1 Jun 2007.\n"
-        "# Focus and concentration; a 45-minute program ramping\n"
-        "# up through several beta frequencies.\n"
-        "-SE\n"
-        "ts: pink/80 250+18/4\n"
-        "ts1: pink/80 250+22/4\n"
-        "ts2: pink/80 250+30/4\n"
-        "ts3: pink/80 250+33/4\n"
-        "ts4: pink/80 250+14/4\n"
-        "off: -\n"
-        "00:00:00 off ->\n"
-        "00:00:10 ts\n"
-        "00:05:00 ts ->\n"
-        "00:05:10 ts1\n"
-        "00:09:00 ts1 ->\n"
-        "00:09:10 ts2\n"
-        "00:15:00 ts2 ->\n"
-        "00:15:10 ts3\n"
-        "00:17:00 ts3 ->\n"
-        "00:17:10 ts1\n"
-        "00:20:00 ts1 ->\n"
-        "00:20:10 ts2\n"
-        "00:30:00 ts2 ->\n"
-        "00:30:10 ts3\n"
-        "00:35:00 ts3 ->\n"
-        "00:35:10 ts2\n"
-        "00:40:00 ts2 ->\n"
-        "00:43:00 ts4\n"
-        "00:45:00 ts4 ->\n"
-        "00:45:30 off\n");
-    presets.append(sonicCaffeine);
-
-    SbgPreset runnersHigh;
-    runnersHigh.title = QStringLiteral("Runner's High");
-    runnersHigh.source = QStringLiteral(
-        "# Runner's High - posted by Crawford Hart to the\n"
-        "# sbagen-users mailing list, 1 Jun 2007.\n"
-        "# A harmonic box reinforcing the endorphin-releasing\n"
-        "# 38 Hz.\n"
-        "-SE\n"
-        "ts1: pink/80 111-38/4 187+38/3\n"
-        "off: -\n"
-        "00:00:00 off ->\n"
-        "00:00:15 ts1\n"
-        "00:20:00 ts1 ->\n"
-        "00:20:30 off\n");
-    presets.append(runnersHigh);
 
     SbgPreset pranaEnergizer;
     pranaEnergizer.title = QStringLiteral("Prana Energizer");

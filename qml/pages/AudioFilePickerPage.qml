@@ -10,6 +10,12 @@ Dialog {
     property string selectionMode: "file"
     property bool filePicked: false
 
+    // The sequence file selected for import. Sequence files are
+    // only selected on tap; the actual import happens after the
+    // naming dialog (see MainPage.openSequenceImportPicker).
+    property url pickedFile: ""
+    property string pickedFileName: ""
+
     // File types offered by the picker; override for other file
     // types (e.g. SBaGen sequence import).
     property var nameFilters: [
@@ -44,6 +50,12 @@ Dialog {
         if (path.indexOf("file://") === 0)
             path = path.substring(7)
         return path.replace(/\/+$/, "") || "/"
+    }
+
+    function isSequenceFile(fileName) {
+        var name = fileName.toString().toLowerCase()
+        return name.lastIndexOf(".sbg") === name.length - 4
+               || name.lastIndexOf(".txt") === name.length - 4
     }
 
     property bool atHome:
@@ -94,8 +106,16 @@ Dialog {
     canAccept: hasFiles
 
     onAccepted: {
-        if (!filePicked)
+        if (!filePicked) {
+            // Nothing was selected: accepting must not chain into
+            // the naming dialog (MainPage sets an
+            // acceptDestination for sequence imports only so that
+            // a picked file can be named). accepted() handlers run
+            // before navigateForward() reads the destination, so
+            // nulling here is safe.
+            acceptDestination = null
             selectCurrentFolder()
+        }
     }
 
     Column {
@@ -179,16 +199,32 @@ Dialog {
                     text: fileName
                     font.pixelSize: Theme.fontSizeMedium
                     truncationMode: TruncationMode.Fade
-                    color: highlighted ? Theme.highlightColor : Theme.primaryColor
+                    color: {
+                        if (picker.pickedFileName !== ""
+                                && picker.pickedFileName === fileName)
+                            return Theme.highlightColor
+
+                        return highlighted ? Theme.highlightColor
+                                           : Theme.primaryColor
+                    }
                 }
 
                 onClicked: {
                     if (fileIsDir) {
                         picker.currentFolder = fileURL
                     } else if (picker.selectionMode === "file") {
-                        picker.filePicked = true
-                        picker.fileSelected(fileURL, fileName)
-                        picker.accept()
+                        if (picker.isSequenceFile(fileName)) {
+                            // Sequence files are only selected; the
+                            // import happens after the naming dialog.
+                            picker.filePicked = true
+                            picker.pickedFile = fileURL
+                            picker.pickedFileName = fileName.toString()
+                            picker.fileSelected(fileURL, fileName)
+                        } else {
+                            picker.filePicked = true
+                            picker.fileSelected(fileURL, fileName)
+                            picker.accept()
+                        }
                     }
                 }
             }

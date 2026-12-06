@@ -67,22 +67,22 @@
 <context>
     <name>AudioEngine</name>
     <message>
-        <location filename="../src/audioengine_sequence.cpp" line="328"/>
+        <location filename="../src/audioengine_sequence.cpp" line="353"/>
         <source>Cannot read file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/audioengine_sequence.cpp" line="341"/>
+        <location filename="../src/audioengine_sequence.cpp" line="366"/>
         <source>Not a valid SBaGen sequence: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/audioengine_sequence.cpp" line="362"/>
+        <location filename="../src/audioengine_sequence.cpp" line="387"/>
         <source>Cannot create the sequences folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/audioengine_sequence.cpp" line="375"/>
+        <location filename="../src/audioengine_sequence.cpp" line="400"/>
         <source>Cannot store the sequence file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -90,22 +90,22 @@
 <context>
     <name>AudioFilePickerPage</name>
     <message>
-        <location filename="../qml/pages/AudioFilePickerPage.qml" line="70"/>
+        <location filename="../qml/pages/AudioFilePickerPage.qml" line="82"/>
         <source>Music</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AudioFilePickerPage.qml" line="27"/>
+        <location filename="../qml/pages/AudioFilePickerPage.qml" line="33"/>
         <source>Use Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AudioFilePickerPage.qml" line="109"/>
+        <location filename="../qml/pages/AudioFilePickerPage.qml" line="129"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AudioFilePickerPage.qml" line="29"/>
+        <location filename="../qml/pages/AudioFilePickerPage.qml" line="35"/>
         <source>No audio files or folders</source>
         <translation type="unfinished"></translation>
     </message>
@@ -727,37 +727,58 @@
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="745"/>
+        <location filename="../qml/pages/MainPage.qml" line="833"/>
         <source>Standard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="704"/>
+        <location filename="../qml/pages/MainPage.qml" line="792"/>
         <source>About</source>
         <translation type="unfinished">Über</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="404"/>
+        <location filename="../qml/pages/MainPage.qml" line="414"/>
         <source>Add</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="405"/>
+        <location filename="../qml/pages/MainPage.qml" line="415"/>
         <source>No SBaGen files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="713"/>
+        <location filename="../qml/pages/MainPage.qml" line="496"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="497"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="505"/>
+        <location filename="../qml/pages/MainPage.qml" line="506"/>
+        <source>Sequence name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="508"/>
+        <source>Leave empty to use %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="801"/>
         <source>Deselect all sounds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="719"/>
+        <location filename="../qml/pages/MainPage.qml" line="807"/>
         <source>Timer</source>
         <translation type="unfinished">Timer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="786"/>
+        <location filename="../qml/pages/MainPage.qml" line="874"/>
         <source>Extended</source>
         <translation type="unfinished"></translation>
     </message>
@@ -791,7 +812,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/SequenceDrawer.qml" line="97"/>
+        <location filename="../qml/pages/components/SequenceDrawer.qml" line="120"/>
         <source>Import SBaGen File</source>
         <translation type="unfinished"></translation>
     </message>

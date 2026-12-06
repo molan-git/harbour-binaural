@@ -227,7 +227,9 @@ public:
                                              const QString &source);
 
     // Imported .sbg sequences (sequence drawer).
-    Q_INVOKABLE bool importSequenceFile(const QUrl &fileUrl);
+    Q_INVOKABLE bool importSequenceFile(
+        const QUrl &fileUrl,
+        const QString &customName = QString());
     Q_INVOKABLE void removeImportedSequence(const QString &name);
     Q_INVOKABLE bool isImportedSequence(const QString &name) const;
 
@@ -279,6 +281,7 @@ private:
     void loadImportedSequences();
     void registerImportedSequence(const QString &fileName);
     QString importedSequencesDir() const;
+    QString importedNamePath(const QString &fileName) const;
 
     // Colored-noise volume.
     void applyPendingColoredNoiseVolume();

@@ -28,6 +28,13 @@ Page {
     property real currentIsoCarrier: 200
     property real currentIsoPulse: 10
 
+    // Pending SBaGen import: picked in the file picker, named in
+    // the follow-up dialog. Kept on the page (not on the picker
+    // object) because the picker is popped away when the page
+    // stack chains to the naming dialog.
+    property url pendingImportFile: ""
+    property string pendingImportName: ""
+
     property bool bandPlaying: audioEngine.binauralPlaying
     property bool ambiencePlaying: audioEngine.ambiencePlaying
     property bool noisePlaying: audioEngine.coloredNoisePlaying
@@ -396,7 +403,10 @@ Page {
     }
 
     function openSequenceImportPicker() {
-        var dialog = pageStack.push(
+        page.pendingImportFile = ""
+        page.pendingImportName = ""
+
+        var picker = pageStack.push(
                     Qt.resolvedUrl("AudioFilePickerPage.qml"),
                     {
                         "selectionMode": "file",
@@ -405,9 +415,23 @@ Page {
                         "emptyText": qsTr("No SBaGen files")
                     })
 
-        dialog.fileSelected.connect(function(fileUrl, fileName) {
-            audioEngine.importSequenceFile(fileUrl)
+        picker.fileSelected.connect(function(fileUrl, fileName) {
+            page.pendingImportFile = fileUrl
+            page.pendingImportName = fileName
         })
+
+        picker.rejected.connect(function() {
+            page.pendingImportFile = ""
+            page.pendingImportName = ""
+        })
+
+        // Official Silica dialog chaining (Dialog
+        // acceptDestination / acceptDestinationAction): the page
+        // stack itself pushes the naming dialog when the picker is
+        // accepted, so "Save" in the naming dialog returns here
+        // and not to the picker.
+        picker.acceptDestination = sequenceNameDialog
+        picker.acceptDestinationAction = PageStackAction.Push
     }
 
     Connections {
@@ -444,6 +468,70 @@ Page {
     Component {
         id: infoSequencePageComponent
         InfoSequencePage {}
+    }
+
+    // Name entry for imported SBaGen sequences. Pushed by the page
+    // stack as the picker's acceptDestination; an empty name keeps
+    // the file name.
+    Component {
+        id: sequenceNameDialog
+
+        Dialog {
+            id: nameDialog
+
+            canAccept: true
+
+            SilicaFlickable {
+                anchors.fill: parent
+
+                contentHeight: contentColumn.height
+
+                Column {
+                    id: contentColumn
+
+                    width: parent.width
+                    spacing: Theme.paddingLarge
+
+                    DialogHeader {
+                        acceptText: qsTr("Save")
+                        cancelText: qsTr("Cancel")
+                    }
+
+                    TextField {
+                        id: nameField
+
+                        width: parent.width
+
+                        label: qsTr("Sequence name")
+                        placeholderText: qsTr("Sequence name")
+                        description: page.pendingImportName !== ""
+                                     ? qsTr("Leave empty to use %1")
+                                       .arg(page.pendingImportName)
+                                     : ""
+
+                        EnterKey.iconSource:
+                            "image://theme/icon-m-enter-accept"
+                        EnterKey.onClicked: nameDialog.accept()
+                    }
+                }
+            }
+
+            onAccepted: {
+                var name = nameField.text.trim()
+
+                if (page.pendingImportFile.toString() !== "")
+                    audioEngine.importSequenceFile(
+                        page.pendingImportFile, name)
+
+                page.pendingImportFile = ""
+                page.pendingImportName = ""
+            }
+
+            onRejected: {
+                page.pendingImportFile = ""
+                page.pendingImportName = ""
+            }
+        }
     }
 
     PageDrawer {

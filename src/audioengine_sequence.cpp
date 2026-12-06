@@ -241,6 +241,19 @@ QString AudioEngine::importedSequencesDir() const
         + QStringLiteral("/sequences");
 }
 
+/*
+ * Sidecar file that persists a user-entered display name for an
+ * imported sequence across restarts ("<file>.name" next to the
+ * stored .sbg file).
+ */
+QString AudioEngine::importedNamePath(const QString &fileName) const
+{
+    return importedSequencesDir()
+        + QLatin1Char('/')
+        + fileName
+        + QStringLiteral(".name");
+}
+
 void AudioEngine::loadImportedSequences()
 {
     QDir dir(importedSequencesDir());
@@ -260,9 +273,10 @@ void AudioEngine::loadImportedSequences()
 
 /*
  * Reads a stored .sbg file and registers it as a sequence preset.
- * The display name is the file's preset name (its first comment
- * line) or, if the file has none, the file name without
- * extension. Names are kept unique across all presets.
+ * The display name is the name the user entered during the import
+ * (persisted in the sidecar file) or, if there is none, the file
+ * name without extension. Names are kept unique across all
+ * presets.
  */
 void AudioEngine::registerImportedSequence(const QString &fileName)
 {
@@ -287,7 +301,15 @@ void AudioEngine::registerImportedSequence(const QString &fileName)
         return;
     }
 
-    QString name = sequence.title;
+    QString name;
+
+    QFile nameFile(importedNamePath(fileName));
+
+    if (nameFile.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        name = QString::fromUtf8(nameFile.readAll()).trimmed();
+        nameFile.close();
+    }
 
     if (name.isEmpty())
         name = QFileInfo(fileName).completeBaseName();
@@ -311,10 +333,13 @@ void AudioEngine::registerImportedSequence(const QString &fileName)
 
 /*
  * Validates, copies and registers an .sbg file picked by the
- * user. Returns true on success; on failure sequenceImportError
- * carries a user-readable message.
+ * user. An optional customName becomes the display name (kept
+ * in a sidecar file so it survives restarts); an empty name
+ * keeps the file name. Returns true on success; on failure
+ * sequenceImportError carries a user-readable message.
  */
-bool AudioEngine::importSequenceFile(const QUrl &fileUrl)
+bool AudioEngine::importSequenceFile(const QUrl &fileUrl,
+                                     const QString &customName)
 {
     const QString path = fileUrl.isLocalFile()
         ? fileUrl.toLocalFile()
@@ -380,6 +405,29 @@ bool AudioEngine::importSequenceFile(const QUrl &fileUrl)
     target.close();
 
     /*
+     * Persist the display name: a user-entered name is kept in a
+     * sidecar file; an empty name removes any previous sidecar so
+     * the import falls back to the file name.
+     */
+    const QString namePath = importedNamePath(fileName);
+
+    if (!customName.trimmed().isEmpty())
+    {
+        QFile nameFile(namePath);
+
+        if (nameFile.open(
+                QIODevice::WriteOnly | QIODevice::Truncate))
+        {
+            nameFile.write(customName.trimmed().toUtf8());
+            nameFile.close();
+        }
+    }
+    else
+    {
+        QFile::remove(namePath);
+    }
+
+    /*
      * Re-importing a previously imported file replaces its entry
      * (otherwise the uniqueness logic would add a suffix).
      */
@@ -418,10 +466,14 @@ void AudioEngine::removeImportedSequence(const QString &name)
         m_importedSequenceFiles.value(name);
 
     if (!fileName.isEmpty())
+    {
         QFile::remove(
             importedSequencesDir()
             + QLatin1Char('/')
             + fileName);
+
+        QFile::remove(importedNamePath(fileName));
+    }
 
     m_sequencePresetSources.remove(name);
     m_importedSequenceFiles.remove(name);
