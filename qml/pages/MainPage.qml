@@ -426,12 +426,12 @@ Page {
         })
 
         // Official Silica dialog chaining (Dialog
-        // acceptDestination / acceptDestinationAction): the page
-        // stack itself pushes the naming dialog when the picker is
-        // accepted, so "Save" in the naming dialog returns here
-        // and not to the picker.
+        // acceptDestination / acceptDestinationAction): when the
+        // picker is accepted, the page stack replaces it with the
+        // naming dialog, so "Save" returns to MainPage instead of
+        // to the picker.
         picker.acceptDestination = sequenceNameDialog
-        picker.acceptDestinationAction = PageStackAction.Push
+        picker.acceptDestinationAction = PageStackAction.Replace
     }
 
     Connections {
