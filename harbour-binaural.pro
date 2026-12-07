@@ -46,6 +46,7 @@ DISTFILES += qml/harbour-binaural.qml \
     icons/216x216/harbour-binaural.png \
     qml/pages/AudioFilePickerPage.qml \
     qml/pages/CreditPage.qml \
+    qml/pages/FullscreenContentPage.qml \
     qml/pages/InfoFocusPage.qml \
     qml/pages/MainPage.qml \
     qml/cover/CoverPage.qml \
