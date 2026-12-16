@@ -56,19 +56,19 @@
     <name>AudioFilePickerPage</name>
     <message>
         <source>Music</source>
-        <translation type="unfinished"></translation>
+        <translation>Musique</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <source>No audio files or folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucun fichier ou dossier audio</translation>
     </message>
     <message>
         <source>Use Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Utiliser le dossier</translation>
     </message>
 </context>
 <context>
@@ -133,11 +133,11 @@
     <name>CustomBinauralDrawer</name>
     <message>
         <source>Base frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Fréquence de base</translation>
     </message>
     <message>
         <source>Beat frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Fréquence de battement</translation>
     </message>
 </context>
 <context>
@@ -218,7 +218,7 @@
     </message>
     <message>
         <source>Deselect all sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Désélectionner tous les sons</translation>
     </message>
     <message>
         <source>Timer</source>
@@ -230,11 +230,11 @@
     </message>
     <message>
         <source>To be used with</source>
-        <translation type="unfinished"></translation>
+        <translation>À utiliser avec</translation>
     </message>
     <message>
         <source>Custom frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Fréquences personnalisées</translation>
     </message>
     <message>
         <source>Colored Noise</source>
@@ -242,26 +242,26 @@
     </message>
     <message>
         <source>Wave motion</source>
-        <translation type="unfinished"></translation>
+        <translation>Mouvement d&apos;onde</translation>
     </message>
     <message>
         <source>Ambient Sound</source>
-        <translation type="unfinished"></translation>
+        <translation>Son d&apos;ambiance</translation>
     </message>
     <message>
         <source>Ambient sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Sons d&apos;ambiance</translation>
     </message>
 </context>
 <context>
     <name>NoiseWaveDrawer</name>
     <message>
         <source>Wave depth</source>
-        <translation type="unfinished"></translation>
+        <translation>Profondeur d&apos;onde</translation>
     </message>
     <message>
         <source>Wave length</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur d&apos;onde</translation>
     </message>
 </context>
 <context>
@@ -367,7 +367,7 @@
     </message>
     <message>
         <source>Custom sound</source>
-        <translation type="unfinished"></translation>
+        <translation>Son personnalisé</translation>
     </message>
 </context>
 <context>
