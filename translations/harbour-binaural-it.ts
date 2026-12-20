@@ -56,7 +56,7 @@
     <name>AudioFilePickerPage</name>
     <message>
         <source>Music</source>
-        <translation type="unfinished"></translation>
+        <translation>Musica</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -222,11 +222,11 @@
     </message>
     <message>
         <source>Timer</source>
-        <translation type="unfinished">Timer</translation>
+        <translation>Timer</translation>
     </message>
     <message>
         <source>Binaural Beats</source>
-        <translation type="unfinished">Battiti binaurali</translation>
+        <translation>Battiti binaurali</translation>
     </message>
     <message>
         <source>To be used with</source>
@@ -238,7 +238,7 @@
     </message>
     <message>
         <source>Colored Noise</source>
-        <translation type="unfinished">Rumore colorato</translation>
+        <translation>Rumore colorato</translation>
     </message>
     <message>
         <source>Wave motion</source>
