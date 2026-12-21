@@ -214,7 +214,7 @@
     <name>MainPage</name>
     <message>
         <source>About</source>
-        <translation type="unfinished">À propos</translation>
+        <translation>À propos</translation>
     </message>
     <message>
         <source>Deselect all sounds</source>
@@ -222,11 +222,11 @@
     </message>
     <message>
         <source>Timer</source>
-        <translation type="unfinished">Minuterie</translation>
+        <translation>Minuterie</translation>
     </message>
     <message>
         <source>Binaural Beats</source>
-        <translation type="unfinished">Battements binauraux</translation>
+        <translation>Battements binauraux</translation>
     </message>
     <message>
         <source>To be used with</source>
@@ -238,7 +238,7 @@
     </message>
     <message>
         <source>Colored Noise</source>
-        <translation type="unfinished">Bruit coloré</translation>
+        <translation>Bruit coloré</translation>
     </message>
     <message>
         <source>Wave motion</source>
